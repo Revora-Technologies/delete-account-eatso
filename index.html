@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Delete your account — Eatso</title>
+<meta name="description" content="Request deletion of your Eatso account and personal data, for the Eatso customer app and the Eatso Staff app." />
+<style>
+  :root { --ink:#1b1b1b; --muted:#5b5b5b; --line:#e6e6e6; --yellow:#ffc400; --paper:#fffdf5; --pine:#0e5a4e; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--paper); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; line-height:1.65; }
+  .bar { background:var(--yellow); padding:18px 20px; }
+  .bar b { font-size:20px; letter-spacing:-0.3px; }
+  main { max-width:760px; margin:0 auto; padding:28px 20px 64px; }
+  h1 { font-size:30px; line-height:1.2; margin:0 0 6px; letter-spacing:-0.5px; }
+  h2 { font-size:19px; margin:28px 0 8px; }
+  p, li { font-size:15px; }
+  .sub { color:var(--muted); font-size:13.5px; margin:0 0 20px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:14px; padding:18px; margin:16px 0; }
+  .note { background:#fff; border:1px solid var(--line); border-left:4px solid var(--yellow); padding:12px 14px; border-radius:8px; margin:16px 0; }
+  label { display:block; font-size:13.5px; font-weight:700; margin:12px 0 4px; }
+  input, select, textarea { width:100%; font:inherit; font-size:15px; padding:10px 12px; border:1px solid #cfcfcf; border-radius:10px; background:#fff; color:var(--ink); }
+  textarea { min-height:84px; resize:vertical; }
+  .row { display:flex; gap:12px; flex-wrap:wrap; }
+  .row > div { flex:1 1 220px; }
+  .check { display:flex; gap:9px; align-items:flex-start; margin-top:14px; font-size:13px; line-height:1.5; }
+  .check input { width:auto; margin-top:3px; }
+  .actions { display:flex; gap:10px; flex-wrap:wrap; margin-top:16px; }
+  button { font:inherit; font-weight:800; font-size:15px; padding:12px 18px; border-radius:999px; border:1px solid var(--pine); background:var(--pine); color:#fff; cursor:pointer; }
+  button.secondary { background:#fff; color:var(--pine); }
+  button:disabled { opacity:.5; cursor:not-allowed; }
+  #status { font-size:13.5px; font-weight:700; margin-top:12px; }
+  #preview { display:none; white-space:pre-wrap; font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:12.5px; background:#fffdf0; border:1px dashed #d6cfa8; border-radius:10px; padding:12px; margin-top:12px; }
+  a { color:var(--pine); }
+  footer { margin-top:36px; padding-top:14px; border-top:1px solid var(--line); color:var(--muted); font-size:13px; }
+  ul { padding-left:20px; }
+</style>
+</head>
+<body>
+<div class="bar"><b>Eatso</b></div>
+<main>
+  <h1>Delete your account and data</h1>
+  <p class="sub">For the Eatso customer app and the Eatso Staff app · Revoratechnologies</p>
+
+  <p>You can ask us to delete your Eatso account and the personal data linked to it. Use the form below, or use the faster in-app route if you still have the app installed.</p>
+
+  <div class="card">
+    <h2 style="margin-top:0">Fastest: delete inside the customer app</h2>
+    <p style="margin-bottom:0">Open <strong>Eatso → Profile → Delete account</strong>. Your account is removed straight away and you are signed out.</p>
+    <p class="sub" style="margin:8px 0 0">Staff logins are created by the restaurant owner. Ask the owner to remove your login, or use the form below and we will remove it for you.</p>
+  </div>
+
+  <h2>Or send us a deletion request</h2>
+  <form id="deleteForm" novalidate>
+    <div class="row">
+      <div>
+        <label for="app">Which app?</label>
+        <select id="app" required>
+          <option value="Eatso customer app (com.revoratech.eatso)">Eatso — customer app</option>
+          <option value="Eatso Staff app (com.revoratech.eatso.staff)">Eatso Staff — staff app</option>
+        </select>
+      </div>
+      <div>
+        <label for="name">Your full name</label>
+        <input id="name" autocomplete="name" placeholder="As it appears in the app" required />
+      </div>
+    </div>
+    <div class="row">
+      <div>
+        <label for="email">Email used for the account</label>
+        <input id="email" type="email" autocomplete="email" placeholder="you@example.com" required />
+      </div>
+      <div>
+        <label for="phone">Phone number (optional)</label>
+        <input id="phone" type="tel" autocomplete="tel" placeholder="+91…" />
+      </div>
+    </div>
+    <label for="restaurant">Restaurant, for a staff account (optional)</label>
+    <input id="restaurant" placeholder="The restaurant you worked at" />
+    <label for="reason">Anything you want to tell us (optional)</label>
+    <textarea id="reason" placeholder="For example: I no longer use the app."></textarea>
+
+    <label class="check" for="confirm">
+      <input type="checkbox" id="confirm" />
+      <span>I confirm I am the owner of this account, or am authorised to request its deletion, and I understand this request cannot be undone.</span>
+    </label>
+
+    <div class="actions">
+      <button type="submit" id="send">Send request by email</button>
+      <button type="button" class="secondary" id="copy">Copy request text</button>
+    </div>
+    <p id="status" role="status" aria-live="polite"></p>
+    <div id="preview" aria-label="Your request text"></div>
+  </form>
+
+  <div class="note">
+    <strong>No email app?</strong> Send the same details yourself to
+    <a href="mailto:revoratechnologies@gmail.com?subject=Account%20deletion%20request">revoratechnologies@gmail.com</a>
+    with the subject “Account deletion request”. The “Copy request text” button copies a ready-made message you can paste into any mail service.
+  </div>
+
+  <h2>What is deleted</h2>
+  <ul>
+    <li>Your account and sign-in identity: name, email address, phone number.</li>
+    <li>Saved delivery addresses, saved payment-free order preferences, and your device link.</li>
+    <li>Reward points, loyalty stamps, birthday and feedback you wrote.</li>
+    <li>Your uploads, where any exist (for example a profile photo).</li>
+  </ul>
+  <h2>What may be kept, and why</h2>
+  <ul>
+    <li><strong>Invoices and order records</strong> that a restaurant must keep for tax and accounting law. These are kept by the restaurant, without your login attached where possible.</li>
+    <li><strong>Cancellation and staff audit entries</strong> for a staff account, which the restaurant keeps as its own business record.</li>
+    <li><strong>Records needed to answer a legal claim or a legal obligation.</strong></li>
+  </ul>
+
+  <h2>How long it takes</h2>
+  <p>We confirm every request by email and complete it within <strong>30 days</strong>. If we need to verify that you own the account, we may ask you to reply from the account's email address or confirm a recent order.</p>
+
+  <h2>Questions</h2>
+  <p>Revoratech Technologies · <a href="mailto:revoratechnologies@gmail.com">revoratechnologies@gmail.com</a></p>
+  <p>Read also: <a href="./eatso-customer-privacy-policy.html">customer app privacy policy</a> · <a href="./eatso-staff-privacy-policy.html">staff app privacy policy</a></p>
+
+  <footer>© 2026 Revoratechnologies · This page is the data deletion link used in the Google Play listings. It works without JavaScript for reading; the form prepares an email in your own mail app.</footer>
+</main>
+
+<script>
+(function () {
+  var form = document.getElementById('deleteForm');
+  var status = document.getElementById('status');
+  var preview = document.getElementById('preview');
+  var copyBtn = document.getElementById('copy');
+  var sendBtn = document.getElementById('send');
+
+  function value(id) { var el = document.getElementById(id); return el ? el.value.trim() : ''; }
+
+  function buildText() {
+    return [
+      'Account deletion request',
+      '',
+      'App: ' + value('app'),
+      'Full name: ' + value('name'),
+      'Account email: ' + value('email'),
+      'Phone: ' + (value('phone') || 'not given'),
+      'Restaurant (staff accounts): ' + (value('restaurant') || 'not given'),
+      'Reason: ' + (value('reason') || 'not given'),
+      '',
+      'I confirm I own this account or am authorised to request its deletion.',
+      'Requested on: ' + new Date().toISOString().slice(0, 10)
+    ].join('\n');
+  }
+
+  function validate() {
+    if (!value('name') || !value('email')) {
+      status.textContent = 'Please fill in your name and the email used for the account.';
+      status.style.color = '#b91c1c';
+      return false;
+    }
+    if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(value('email'))) {
+      status.textContent = 'That email address does not look right.';
+      status.style.color = '#b91c1c';
+      return false;
+    }
+    if (!document.getElementById('confirm').checked) {
+      status.textContent = 'Please tick the confirmation box before sending.';
+      status.style.color = '#b91c1c';
+      return false;
+    }
+    return true;
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!validate()) return;
+    var subject = 'Account deletion request — ' + value('app');
+    var body = buildText();
+    window.location.href = 'mailto:revoratechnologies@gmail.com?subject=' +
+      encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+    status.style.color = '#0e5a4e';
+    status.textContent = 'Your mail app should open with the request ready to send. If it did not open, use “Copy request text”.';
+  });
+
+  copyBtn.addEventListener('click', function () {
+    var text = buildText();
+    preview.style.display = 'block';
+    preview.textContent = text;
+    var done = function () {
+      status.style.color = '#0e5a4e';
+      status.textContent = 'Copied. Paste it into an email to revoratechnologies@gmail.com.';
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { status.textContent = 'Select the text below and copy it.'; });
+    } else {
+      var area = document.createElement('textarea');
+      area.value = text;
+      document.body.appendChild(area);
+      area.select();
+      try { document.execCommand('copy'); done(); } catch (err) { status.textContent = 'Select the text below and copy it.'; }
+      document.body.removeChild(area);
+    }
+  });
+})();
+</script>
+</body>
+</html>
